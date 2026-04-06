@@ -1,0 +1,26 @@
+{
+  "app": {
+    "title": "FluxTool"
+  },
+  "user": {
+    "name": "ユーザー",
+    "online": "オンライン"
+  },
+  "nav": {
+    "home": "ホーム",
+    "profile": "プロフィール",
+    "settings": "設定",
+    "hollow": "こんにちは"
+  },
+  "greet": {
+    "placeholder": "名前を入力してください",
+    "button": "あいさつ",
+    "defaultText": "下に名前を入力してください 👇"
+  },
+  "language": {
+    "switch": "言語を切り替え",
+    "zh": "中文",
+    "en": "English",
+    "ja": "日本語"
+  }
+}
