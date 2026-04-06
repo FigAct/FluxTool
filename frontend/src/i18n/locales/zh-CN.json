@@ -4,7 +4,15 @@
   },
   "user": {
     "name": "用户",
-    "online": "在线"
+    "online": "在线",
+    "email": "邮箱",
+    "avatar": "头像",
+    "editProfile": "编辑资料",
+    "logout": "退出登录",
+    "save": "保存",
+    "cancel": "取消",
+    "selectPhoto": "选择头像",
+    "clearPhoto": "清除头像"
   },
   "nav": {
     "home": "首页",

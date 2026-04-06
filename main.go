@@ -29,6 +29,7 @@ func main() {
 		OnStartup:        app.Startup,
 		Bind: []interface{}{
 			app,
+			app.UserService,
 		},
 	})
 

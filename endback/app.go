@@ -1,25 +1,22 @@
 package endback
 
 import (
-	"FluxTool/endback/services"
 	"context"
 	"fmt"
+
+	"FluxTool/endback/services"
 )
 
 // App struct
 type App struct {
 	ctx         context.Context
-	userService *services.User
+	UserService *services.User
 }
 
 // NewApp creates a new App application struct
 func NewApp() *App {
-	userService, err := services.NewUserService()
-	if err != nil {
-		
-	}
 	return &App{
-		userService: userService,
+		UserService: services.NewUserService(),
 	}
 }
 
@@ -27,6 +24,8 @@ func NewApp() *App {
 // so we can call the runtime methods
 func (a *App) Startup(ctx context.Context) {
 	a.ctx = ctx
+	a.UserService.SetContext(ctx)
+	a.UserService.LoadUser()
 }
 
 // Greet returns a greeting for the given name

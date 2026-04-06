@@ -1,13 +1,114 @@
+<script setup lang="ts">
+import { ref, onMounted } from 'vue';
+import { useI18n } from 'vue-i18n';
+import { GetUser, UpdateUser, SetPhoto, GetAvatar, ClearAvatar } from '@wails/services/User';
+
+const { t } = useI18n();
+
+const user = ref({
+  name: '',
+  email: '',
+  hasAvatar: false
+});
+
+const avatarData = ref('');
+const isEditing = ref(false);
+const editName = ref('');
+const editEmail = ref('');
+
+// 加载用户数据
+const loadUser = async () => {
+  const data = await GetUser();
+  user.value = data;
+  // 加载头像
+  const avatar = await GetAvatar();
+  if (avatar.hasAvatar) {
+    avatarData.value = avatar.data;
+  }
+};
+
+onMounted(loadUser);
+
+// 开始编辑
+const startEdit = () => {
+  editName.value = user.value.name;
+  editEmail.value = user.value.email;
+  isEditing.value = true;
+};
+
+// 保存编辑
+const saveEdit = async () => {
+  await UpdateUser(editName.value, editEmail.value);
+  isEditing.value = false;
+  await loadUser();
+};
+
+// 取消编辑
+const cancelEdit = () => {
+  isEditing.value = false;
+};
+
+// 选择头像
+const selectPhoto = async () => {
+  const path = await SetPhoto();
+  if (path) {
+    await loadUser();
+  }
+};
+
+// 清除头像
+const clearPhoto = async () => {
+  await ClearAvatar();
+  avatarData.value = '';
+  await loadUser();
+};
+
+// 退出登录
+const logout = () => {
+  console.log('Logout');
+};
+
+// 获取首字母
+const getInitial = () => {
+  return user.value.name?.[0]?.toUpperCase() || 'U';
+};
+</script>
+
 <template>
   <div class="profile-card">
     <div class="profile-header">
-      <div class="large-avatar">U</div>
-      <h2>用户名</h2>
-      <p>user@example.com</p>
+      <div class="avatar-wrapper" @click="selectPhoto">
+        <img v-if="user.hasAvatar && avatarData" :src="avatarData" class="avatar-img" />
+        <div v-else class="avatar-placeholder">{{ getInitial() }}</div>
+        <div class="avatar-overlay">
+          <span>{{ t('user.selectPhoto') }}</span>
+        </div>
+      </div>
+      
+      <div v-if="user.hasAvatar" class="avatar-actions">
+        <button class="btn-text" @click.stop="clearPhoto">{{ t('user.clearPhoto') }}</button>
+      </div>
+      
+      <div v-if="!isEditing" class="user-info">
+        <h2>{{ user.name || t('user.name') }}</h2>
+        <p>{{ user.email || 'user@example.com' }}</p>
+      </div>
+      
+      <div v-else class="edit-form">
+        <input v-model="editName" class="edit-input" :placeholder="t('user.name')" />
+        <input v-model="editEmail" class="edit-input" :placeholder="t('user.email')" />
+      </div>
     </div>
+    
     <div class="profile-actions">
-      <button class="btn-primary">编辑资料</button>
-      <button class="btn-secondary">退出登录</button>
+      <template v-if="!isEditing">
+        <button class="btn-primary" @click="startEdit">{{ t('user.editProfile') }}</button>
+        <button class="btn-secondary" @click="logout">{{ t('user.logout') }}</button>
+      </template>
+      <template v-else>
+        <button class="btn-primary" @click="saveEdit">{{ t('user.save') }}</button>
+        <button class="btn-secondary" @click="cancelEdit">{{ t('user.cancel') }}</button>
+      </template>
     </div>
   </div>
 </template>
@@ -27,31 +128,112 @@
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 12px;
+  gap: 8px;
 }
 
-.large-avatar {
+.avatar-wrapper {
+  position: relative;
   width: 100px;
   height: 100px;
-  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
   border-radius: 50%;
+  overflow: hidden;
+  cursor: pointer;
+  box-shadow: 0 8px 24px rgba(102, 126, 234, 0.4);
+}
+
+.avatar-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.avatar-placeholder {
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
   display: flex;
   align-items: center;
   justify-content: center;
   color: white;
   font-size: 36px;
   font-weight: 700;
-  margin-bottom: 8px;
-  box-shadow: 0 8px 24px rgba(102, 126, 234, 0.4);
 }
 
-.profile-header h2 {
+.avatar-overlay {
+  position: absolute;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.5);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  opacity: 0;
+  transition: opacity 0.3s;
+}
+
+.avatar-overlay span {
+  color: white;
+  font-size: 12px;
+  text-align: center;
+  padding: 0 8px;
+}
+
+.avatar-wrapper:hover .avatar-overlay {
+  opacity: 1;
+}
+
+.avatar-actions {
+  margin-top: 4px;
+}
+
+.btn-text {
+  background: none;
+  border: none;
+  color: #94a3b8;
+  font-size: 12px;
+  cursor: pointer;
+  padding: 4px 8px;
+}
+
+.btn-text:hover {
+  color: #ef4444;
+}
+
+.user-info {
+  margin-top: 12px;
+}
+
+.user-info h2 {
   color: #1e293b;
   font-size: 24px;
+  font-weight: 600;
 }
 
-.profile-header p {
+.user-info p {
   color: #64748b;
+  font-size: 14px;
+  margin-top: 4px;
+}
+
+.edit-form {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  width: 100%;
+  max-width: 280px;
+  margin-top: 12px;
+}
+
+.edit-input {
+  padding: 12px 16px;
+  border: 2px solid #e2e8f0;
+  border-radius: 12px;
+  font-size: 14px;
+  transition: border-color 0.3s;
+}
+
+.edit-input:focus {
+  outline: none;
+  border-color: #667eea;
 }
 
 .profile-actions {

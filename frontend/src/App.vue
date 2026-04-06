@@ -182,9 +182,10 @@ const navigateTo = (page: string) => {
 }
 
 .logo-img {
-  width: 28px;
-  height: 28px;
-  object-fit: contain;
+  width: 40px;
+  height: 40px;
+  object-fit: cover;
+  border-radius: 12px;
 }
 
 .app-title {

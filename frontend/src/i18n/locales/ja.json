@@ -4,7 +4,15 @@
   },
   "user": {
     "name": "ユーザー",
-    "online": "オンライン"
+    "online": "オンライン",
+    "email": "メール",
+    "avatar": "アバター",
+    "editProfile": "プロフィール編集",
+    "logout": "ログアウト",
+    "save": "保存",
+    "cancel": "キャンセル",
+    "selectPhoto": "写真を選択",
+    "clearPhoto": "写真を削除"
   },
   "nav": {
     "home": "ホーム",

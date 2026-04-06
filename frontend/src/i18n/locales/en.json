@@ -4,7 +4,15 @@
   },
   "user": {
     "name": "User",
-    "online": "Online"
+    "online": "Online",
+    "email": "Email",
+    "avatar": "Avatar",
+    "editProfile": "Edit Profile",
+    "logout": "Logout",
+    "save": "Save",
+    "cancel": "Cancel",
+    "selectPhoto": "Select Photo",
+    "clearPhoto": "Clear Photo"
   },
   "nav": {
     "home": "Home",
