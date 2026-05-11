@@ -8,7 +8,8 @@ export default defineConfig({
   resolve: {
     alias: {
       '@': fileURLToPath(new URL('./src', import.meta.url)),
-      '@wails': fileURLToPath(new URL('./wailsjs/go', import.meta.url))
+      '@wails': fileURLToPath(new URL('./wailsjs/go', import.meta.url)),
+      '@runtime': fileURLToPath(new URL('./wailsjs/runtime', import.meta.url))
     }
   }
 })

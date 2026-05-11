@@ -1,23 +1,15 @@
 <script lang="ts" setup>
 import {useI18n} from 'vue-i18n'
-import { ref, computed, markRaw } from 'vue';
+import { computed } from 'vue';
+import { useRouter, useRoute } from 'vue-router';
 import HomeIcon from './components/icons/HomeIcon.vue';
 import UserIcon from './components/icons/UserIcon.vue';
 import SettingsIcon from './components/icons/SettingsIcon.vue';
 
-// 导入页面组件（markRaw 防止响应式代理导致渲染问题）
-import HomeRaw from '@/views/home/Home.vue';
-import ProfileRaw from '@/views/profile/Profile.vue';
-import SettingsRaw from '@/views/setting/Settings.vue';
-import HollowRaw from '@/views/hollow/hollow.vue';
-
-const Home = markRaw(HomeRaw);
-const Profile = markRaw(ProfileRaw);
-const Settings = markRaw(SettingsRaw);
-const hollow = markRaw(HollowRaw);
+const router = useRouter();
+const route = useRoute();
 
 const {t, locale} = useI18n()
-const activePage = ref('home');
 
 // 语言切换
 const languages = [
@@ -32,35 +24,28 @@ const switchLang = () => {
   locale.value = languages[nextIndex].code
 }
 
-// 静态组件映射（避免响应式问题）
-const pageComponents: Record<string, any> = {
-  home: Home,
-  profile: Profile,
-  settings: Settings,
-  hollow: hollow
-};
-
-// 导航配置（仅用于菜单显示）
+// 导航配置
 const menuItems = computed(() => [
-  { id: 'home', label: t('nav.home'), icon: HomeIcon },
-  { id: 'profile', label: t('nav.profile'), icon: UserIcon },
-  { id: 'settings', label: t('nav.settings'), icon: SettingsIcon },
-  { id: 'hollow', label: t('nav.hollow'), icon: SettingsIcon },
+  { id: 'home', path: '/home', label: t('nav.home'), icon: HomeIcon },
+  { id: 'profile', path: '/profile', label: t('nav.profile'), icon: UserIcon },
+  { id: 'settings', path: '/settings', label: t('nav.settings'), icon: SettingsIcon },
+  { id: 'hollow', path: '/hollow', label: t('nav.hollow'), icon: SettingsIcon },
 ]);
-
-// 当前组件（直接查表，不依赖 menuItems）
-const currentComponent = computed(() => {
-  return pageComponents[activePage.value] || Home;
-});
 
 // 当前页面标题
 const currentPageLabel = computed(() => {
-  return t(`nav.${activePage.value}`);
+  const current = menuItems.value.find(item => route.path.startsWith(item.path));
+  return current?.label || t('app.title');
 });
 
 // 切换页面
-const navigateTo = (page: string) => {
-  activePage.value = page;
+const navigateTo = (path: string) => {
+  router.push(path);
+};
+
+// 是否激活
+const isActive = (path: string) => {
+  return route.path.startsWith(path);
 };
 </script>
 
@@ -80,12 +65,12 @@ const navigateTo = (page: string) => {
           v-for="item in menuItems"
           :key="item.id"
           class="nav-item"
-          :class="{ active: activePage === item.id }"
-          @click="navigateTo(item.id)"
+          :class="{ active: isActive(item.path) }"
+          @click="navigateTo(item.path)"
         >
           <component :is="item.icon" class="nav-icon" />
           <span class="nav-label">{{ item.label }}</span>
-          <div class="active-indicator" v-if="activePage === item.id" />
+          <div class="active-indicator" v-if="isActive(item.path)" />
         </button>
       </nav>
 
@@ -121,11 +106,13 @@ const navigateTo = (page: string) => {
         </div>
       </header>
 
-      <!-- 页面内容（动态组件） -->
+      <!-- 页面内容（路由视图） -->
       <div class="page-container">
-        <keep-alive>
-          <component :is="currentComponent" />
-        </keep-alive>
+        <router-view v-slot="{ Component }">
+          <keep-alive>
+            <component :is="Component" />
+          </keep-alive>
+        </router-view>
       </div>
     </main>
   </div>
@@ -405,22 +392,6 @@ const navigateTo = (page: string) => {
   padding: 32px;
   overflow-y: auto;
   position: relative;
-}
-
-/* 页面切换动画 */
-.fade-slide-enter-active,
-.fade-slide-leave-active {
-  transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
-}
-
-.fade-slide-enter-from {
-  opacity: 0;
-  transform: translateX(20px);
-}
-
-.fade-slide-leave-to {
-  opacity: 0;
-  transform: translateX(-20px);
 }
 
 /* 滚动条美化 */

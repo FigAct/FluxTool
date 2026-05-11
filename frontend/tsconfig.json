@@ -18,7 +18,8 @@
     "baseUrl": ".",
     "paths": {
       "@/*": ["src/*"],
-      "@wails/*": ["wailsjs/go/*"]
+      "@wails/*": ["wailsjs/go/*"],
+      "@runtime/*": ["wailsjs/runtime/*"]
     }
   },
   "include": [

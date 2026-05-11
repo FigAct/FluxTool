@@ -2,6 +2,12 @@
   "app": {
     "title": "FluxTool"
   },
+  "nav": {
+    "home": "首页",
+    "profile": "个人中心",
+    "settings": "设置",
+    "hollow": "你好"
+  },
   "user": {
     "name": "用户",
     "online": "在线",
@@ -14,12 +20,6 @@
     "selectPhoto": "选择头像",
     "clearPhoto": "清除头像"
   },
-  "nav": {
-    "home": "首页",
-    "profile": "个人中心",
-    "settings": "设置",
-    "hollow": "你好"
-  },
   "greet": {
     "placeholder": "请输入你的名字",
     "button": "问候",
@@ -30,5 +30,31 @@
     "zh": "中文",
     "en": "English",
     "ja": "日本語"
+  },
+  "home": {
+    "welcome": "欢迎使用 FluxTool",
+    "description": "选择下方的工具开始使用"
+  },
+  "tools": {
+    "hash": {
+      "title": "文件哈希",
+      "description": "计算文件 MD5/SHA1/SHA256 哈希值并支持比对",
+      "dropHint": "点击选择文件或拖放到此处",
+      "algorithm": "算法",
+      "expected": "预期哈希值（可选）",
+      "expectedPlaceholder": "输入预期哈希值进行比对",
+      "calculate": "计算哈希",
+      "calculating": "计算中...",
+      "fileSize": "文件大小",
+      "actualHash": "实际哈希值",
+      "match": "✅ 哈希值匹配",
+      "mismatch": "⚠️ 哈希值不匹配",
+      "success": "计算完成",
+      "error": "计算失败"
+    }
+  },
+  "common": {
+    "clear": "清空",
+    "copy": "复制"
   }
 }

@@ -30,6 +30,7 @@ func main() {
 		Bind: []interface{}{
 			app,
 			app.UserService,
+			app.HashTool,
 		},
 	})
 

@@ -2,6 +2,12 @@
   "app": {
     "title": "FluxTool"
   },
+  "nav": {
+    "home": "ホーム",
+    "profile": "プロフィール",
+    "settings": "設定",
+    "hollow": "こんにちは"
+  },
   "user": {
     "name": "ユーザー",
     "online": "オンライン",
@@ -14,12 +20,6 @@
     "selectPhoto": "写真を選択",
     "clearPhoto": "写真を削除"
   },
-  "nav": {
-    "home": "ホーム",
-    "profile": "プロフィール",
-    "settings": "設定",
-    "hollow": "こんにちは"
-  },
   "greet": {
     "placeholder": "名前を入力してください",
     "button": "あいさつ",
@@ -30,5 +30,31 @@
     "zh": "中文",
     "en": "English",
     "ja": "日本語"
+  },
+  "home": {
+    "welcome": "FluxTool へようこそ",
+    "description": "ツールを選択して開始してください"
+  },
+  "tools": {
+    "hash": {
+      "title": "ファイルハッシュ",
+      "description": "MD5/SHA1/SHA256 ハッシュを計算して検証",
+      "dropHint": "クリックまたはファイルをドロップ",
+      "algorithm": "アルゴリズム",
+      "expected": "期待ハッシュ（任意）",
+      "expectedPlaceholder": "検証するハッシュ値を入力",
+      "calculate": "計算",
+      "calculating": "計算中...",
+      "fileSize": "ファイルサイズ",
+      "actualHash": "実際のハッシュ",
+      "match": "✅ 一致",
+      "mismatch": "⚠️ 不一致",
+      "success": "計算完了",
+      "error": "計算失敗"
+    }
+  },
+  "common": {
+    "clear": "クリア",
+    "copy": "コピー"
   }
 }

@@ -2,6 +2,12 @@
   "app": {
     "title": "FluxTool"
   },
+  "nav": {
+    "home": "Home",
+    "profile": "Profile",
+    "settings": "Settings",
+    "hollow": "Hello"
+  },
   "user": {
     "name": "User",
     "online": "Online",
@@ -14,12 +20,6 @@
     "selectPhoto": "Select Photo",
     "clearPhoto": "Clear Photo"
   },
-  "nav": {
-    "home": "Home",
-    "profile": "Profile",
-    "settings": "Settings",
-    "hollow": "Hello"
-  },
   "greet": {
     "placeholder": "Please enter your name",
     "button": "Greet",
@@ -30,5 +30,31 @@
     "zh": "中文",
     "en": "English",
     "ja": "日本語"
+  },
+  "home": {
+    "welcome": "Welcome to FluxTool",
+    "description": "Select a tool below to get started"
+  },
+  "tools": {
+    "hash": {
+      "title": "File Hash",
+      "description": "Calculate MD5/SHA1/SHA256 hash and verify",
+      "dropHint": "Click to select or drop file here",
+      "algorithm": "Algorithm",
+      "expected": "Expected Hash (Optional)",
+      "expectedPlaceholder": "Enter expected hash to verify",
+      "calculate": "Calculate",
+      "calculating": "Calculating...",
+      "fileSize": "File Size",
+      "actualHash": "Actual Hash",
+      "match": "✅ Hash Match",
+      "mismatch": "⚠️ Hash Mismatch",
+      "success": "Calculation Complete",
+      "error": "Calculation Failed"
+    }
+  },
+  "common": {
+    "clear": "Clear",
+    "copy": "Copy"
   }
 }
